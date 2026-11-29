@@ -1,36 +1,12 @@
-# Codex instructions
+# Project instructions
 
-This is a small native Android app for personally finding CNG stations while travelling in Italy.
+Implement only an explicitly approved assigned task. Follow the shared engineering, architecture, testing, security and Git standards supplied by the maintainer. Read the relevant sections of DESIGN.md and docs/release-plan.md, inspect the actual code and prerequisite revisions; consult PROGRESS.md only for relevant historical evidence. GitHub Issues and reviewed PRs are the live task/evidence source; do not duplicate the full backlog or inject all history.
 
-Before changing code:
-1. Read DESIGN.md.
-2. Read PROGRESS.md.
-3. Inspect the relevant existing code.
+- Preserve native Kotlin, Compose, Material 3, MapLibre OpenGL, Room and established map/route UX. No React/PWA/WebView migration, speculative abstractions, duplicate fuel workflows, new dependency or backend without approval.
+- Keep existing CNG and offline behavior working; explicit reviewed database migrations and atomic validated map installation, no destructive fallback or guessed fuel labels/units.
+- Protect location, route data, credentials and signing material. Synthetic fixtures by default; no real target traffic, secrets, customer logs, automatic telemetry, publishing or spending without separate authorization.
+- Reuse existing domain logic and approved libraries; inspect existing tests. Add focused regression tests for changed behavior; run actual Gradle unit/lint/build and relevant instrumented checks. Record exact commands, results, tested revision and manual/device verification still required in the task PR.
+- Do not silently change approved design, introduce placeholder controls, weaken tests, claim unverified offline/provider/Play behavior or mark work done without evidence. Escalate material discrepancies.
+- One coherent task, reviewable branch/PR and human approval. No automatic merges, public replies, releases or signing.
 
-DESIGN.md is the source of truth for product and UX decisions.
-PROGRESS.md is persistent implementation state.
-
-Work only on the task explicitly requested in the current Codex goal.
-Do not implement future phases early.
-
-Priorities:
-1. Actually working behavior.
-2. Smooth, simple Android UX.
-3. Reliability.
-4. Straightforward code.
-5. Architecture/abstraction only where it genuinely helps.
-
-Do not create fake or placeholder controls that appear usable but do nothing.
-
-After each task:
-1. Run relevant Gradle tests/checks.
-2. Update PROGRESS.md with what was actually implemented and verified.
-3. Record any important discovery or deviation.
-4. Do not mark anything complete unless it was implemented and verified.
-
-If context is compacted, recover state from DESIGN.md, PROGRESS.md and the repository.
-
-This is Android-only.
-Use Kotlin and Jetpack Compose.
-Do not reintroduce the old React/PWA implementation.
-Do not add a backend unless explicitly requested.
+Current release planning: docs/release-plan.md. The previous PWA is archival only.

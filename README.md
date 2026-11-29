@@ -1,6 +1,6 @@
-# GasFuel Map (working release name)
+# GasFuel Map
 
-Native Android map utility for finding gas-fuel stations (Italy at launch), checking reported prices and handing navigation to Google Maps. Kotlin, Jetpack Compose, MapLibre Native, Room and OkHttp. The original PWA is archived; the native application on main is authoritative.
+Native Android map utility for finding gas-fuel stations (Italy at launch), checking reported prices and handing navigation to Google Maps. GasFuel Map is the approved release name, pending store-name and trademark clearance. Kotlin, Jetpack Compose, MapLibre Native, Room and OkHttp. The original PWA is archived; the native application on main is authoritative.
 
 - [Existing product and interaction design](DESIGN.md)
 - [Historical implementation and device verification](PROGRESS.md)

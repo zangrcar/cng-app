@@ -1,6 +1,6 @@
-# CNG Italy
+# GasFuel Map (working release name)
 
-Native Android map utility for finding Italian gas-fuel stations, checking reported prices and handing navigation to Google Maps. Kotlin, Jetpack Compose, MapLibre Native, Room and OkHttp. The original PWA is archived; the native application on main is authoritative.
+Native Android map utility for finding gas-fuel stations (Italy at launch), checking reported prices and handing navigation to Google Maps. Kotlin, Jetpack Compose, MapLibre Native, Room and OkHttp. The original PWA is archived; the native application on main is authoritative.
 
 - [Existing product and interaction design](DESIGN.md)
 - [Historical implementation and device verification](PROGRESS.md)
@@ -8,7 +8,7 @@ Native Android map utility for finding Italian gas-fuel stations, checking repor
 - [Developer offline map pipeline](tools/offline-map/README.md)
 - [Current task tracker](https://github.com/zangrcar/cng-app/issues)
 
-The full Italy offline PMTiles map has been generated and rendered on a physical Android device in the personal build. Public map downloading, multi-fuel expansion and Google Play publication are planned, not implemented or released. Offline map rendering does not provide offline place search or new route calculation.
+The full Italy offline PMTiles map has been generated and rendered on a physical Android device in the personal build. Public map downloading, CNG/LPG/LNG support and Google Play publication are planned, not implemented or released. Offline map rendering does not provide offline place search or new route calculation. Additional countries may be considered based on user requests and verified data availability.
 
 ## Development
 

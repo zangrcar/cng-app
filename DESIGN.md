@@ -1,15 +1,17 @@
-# CNG Italy - Product Design
+# GasFuel Map - Product Design
+
+This document preserves the accepted native interaction design. Public-release additions below are approved product requirements, not claims of completed implementation. See [the release plan](docs/release-plan.md) for implementation gates and verification.
 
 ## Purpose
 
-A native Android utility for spontaneously finding CNG/metano stations while travelling in Italy.
+A native Android utility for spontaneously finding CNG, LPG and LNG stations while travelling in Italy. GasFuel Map is the maintainer-approved public name, subject to store-name and trademark clearance; the existing application ID and repository stay unchanged. Italy is the only supported country at launch. Further countries require sufficient demand, verified reliable lawful fuel data, map distribution feasibility and separate approval.
 
 It is not primarily a trip planner and not a navigation app.
 
 Typical use:
-- CNG is getting low.
+- The selected fuel is getting low.
 - Open app.
-- Immediately see CNG stations around the current location.
+- Immediately see stations for the selected fuel around the current location.
 - Inspect a station.
 - Open it in Google Maps for navigation.
 
@@ -29,7 +31,7 @@ Eventually the main map contains:
 - place search UI;
 - MapLibre compass in top-right;
 - current-location/recenter button;
-- CNG station markers/clusters;
+- selected-fuel station markers/clusters;
 - route when route mode is active.
 
 Do not permanently consume map space with settings panels or lists.
@@ -46,7 +48,9 @@ It contains things such as:
 - data/map sources;
 - About/version.
 
-Data refresh belongs here, not as a permanent main-screen button.
+Data refresh belongs here, not as a permanent main-screen button. In the DATA section beside the refresh controls, provide a single-fuel selector for CNG, LPG and LNG. CNG is the first-launch default; remember the last selected fuel on-device. Switching fuel filters the local data immediately without a network refresh, preserving the route and camera. Map markers, cluster counts, station details and route queries must consistently use the selected fuel. Show units, missing data and freshness accurately; verify source labels and units before implementing support.
+
+The existing drawer also provides offline map management (installed/available version, source date, size, download/update, progress, cancellation/resume, retry and removal), plus feedback actions for Report a problem, Suggest an improvement and Request another country through an approved user-initiated support channel. Explicitly identify Italy-only coverage, and do not promise expansion. Optional donations may be offered only if an approved compliant mechanism exists; the app remains free, without ads, and can launch without donations.
 
 ## Data status
 
@@ -72,10 +76,7 @@ Tapping the indicator should explain the current state.
 
 Default mode.
 
-Normal mode loads all locally stored Italian CNG stations into one clustered
-MapLibre GeoJSON source. The current dataset is only about 1,600 stations, so
-MapLibre handles viewport rendering and clustering without Room queries or
-GeoJSON rebuilds on pan and zoom. There is no Search this area control.
+Normal mode loads all locally stored Italian stations offering the selected fuel into one clustered MapLibre GeoJSON source. The existing personal CNG build handles about 1,600 stations this way. Preserve MapLibre viewport rendering and clustering without Room queries or GeoJSON rebuilds on pan and zoom; verify performance for the expanded dataset. There is no Search this area control.
 
 If GPS permission/location is available, the initial camera centers on the
 current location at zoom 10.5. A manually selected place uses the same zoom.
@@ -100,7 +101,7 @@ Tapping a cluster zooms into it.
 
 At sufficiently high zoom:
 - individual station markers appear;
-- individual markers should eventually display CNG price when available.
+- individual markers display the selected fuel's price and unit when available.
 
 ## Station details
 
@@ -110,7 +111,7 @@ Eventually it should show:
 
 - station name;
 - address;
-- CNG price;
+- selected fuel price and unit;
 - self / served;
 - price freshness;
 - opening hours when available;
@@ -172,8 +173,7 @@ Auto uses 2% of route length with a 3 km minimum and 10 km maximum. Fixed choice
 are 3, 5, 10, or 20 km. Changing the setting reruns only the local Room candidate
 query and geometry filter; it never requests a new route.
 
-While route mode is active, the station source contains only corridor-matching
-stations. Panning and zooming do not replace them.
+While route mode is active, the station source contains only corridor-matching stations offering the selected fuel. Panning and zooming do not replace them. Changing fuel reruns only the local station projection, not routing.
 
 Google Maps still handles actual driving navigation.
 
@@ -264,7 +264,7 @@ If offline:
 
 Never erase valid local data because a refresh fails.
 
-Phase 8A uses two deliberately separate styles. A validated-online launch loads
+Historical Phase 8A introduced two deliberately separate styles. A validated-online launch loads
 the original remote OpenFreeMap Liberty style unchanged. An offline launch loads
 a tiny bundled style containing only a neutral background and a local glyph URL,
 with no basemap sources or sprite. Both styles receive the same dynamic station,
@@ -281,7 +281,7 @@ current-session route geometry, and GPS remain usable without network access.
 The temporary searched-place marker is represented by its circle rather than a
 decorative text glyph.
 
-Offline mode intentionally has no roads, landcover, places, POIs, or terrain.
+The minimal offline fallback intentionally has no roads, landcover, places, POIs, or terrain; the verified local PMTiles map adds the basemap described below.
 Online Liberty continues using OpenFreeMap's own sources, sprite, and glyphs
 without modification.
 
@@ -306,8 +306,10 @@ The redistribution-safe Geofabrik Italy OSM PBF -> pinned Protomaps
 basemap/Planetiler -> PMTiles pipeline has successfully produced the full Italy
 archive. It is locally installed at `filesDir/maps/italy.pmtiles`, and the full
 offline basemap is physically verified on a Samsung Galaxy S23. Local developer
-installation is sufficient for the current personal/travel build; public
-hosting, download/update, and Play Store distribution are deferred until later.
+installation is sufficient for the current personal/travel build; public hosting, download/update, and Play Store distribution remain unimplemented in the personal-build baseline.
+
+For the approved public release, offer an optional downloadable full-Italy archive through the existing drawer. Optimize size only if verified practical, and retain the accepted full-map behavior. Use a versioned, validated manifest and bounded streamed download, with sufficient disk-space checks, explicit metered-network consent, integrity verification and atomic installation. Failed or interrupted updates must retain a previously verified map. Without a verified local map, the minimal fallback and local station discovery remain available. Downloading the map does not enable offline geocoding or new routing. The release plan defines hosting approval, validation, lifecycle and backup requirements.
+
 The pipeline must not scrape OpenFreeMap.
 
 ## Architecture principles
